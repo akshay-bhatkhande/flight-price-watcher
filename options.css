@@ -1,0 +1,55 @@
+.options-body {
+  width: auto;
+}
+.options-main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.intro {
+  line-height: 1.5;
+  margin-top: 0;
+}
+.intro a {
+  color: #3538cd;
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+button.secondary {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.msg {
+  margin-top: 10px;
+  min-height: 18px;
+  font-size: 12px;
+}
+.msg.ok {
+  color: var(--ok);
+}
+.msg.err {
+  color: var(--danger);
+}
+.steps {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.steps strong,
+.steps em {
+  color: var(--ink);
+}

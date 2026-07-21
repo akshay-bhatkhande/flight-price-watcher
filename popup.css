@@ -1,0 +1,425 @@
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --ink: #16202c;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --brand: #1a73e8;
+  --accent: #1a73e8;
+  --accent-ink: #0b3d91;
+  --danger: #d92d20;
+  --disabled: #cfd4dc;
+  --ok: #067647;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 14px;
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#main {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+.row.two > .field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.price-row {
+  align-items: flex-end;
+}
+.price-row .field {
+  flex: 1 1 auto;
+}
+.currency-field {
+  flex: 0 0 96px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.field-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+select,
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+}
+.field-inline select {
+  width: auto;
+}
+#origin,
+#dest {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hint.err {
+  color: var(--danger);
+}
+.hint.ok {
+  color: var(--ok);
+}
+
+/* Airport autocomplete */
+.ac-field {
+  position: relative;
+}
+.ac-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 4px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(16, 32, 44, 0.14);
+  max-height: 220px;
+  overflow-y: auto;
+}
+.ac-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.ac-item:hover,
+.ac-item.active {
+  background: #eef4ff;
+}
+.ac-item .ac-city {
+  font-weight: 600;
+}
+.ac-item .ac-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  margin-left: 4px;
+}
+.ac-item .ac-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ac-empty {
+  padding: 6px 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Custom date picker */
+.date-field {
+  position: relative;
+}
+.date-input {
+  cursor: pointer;
+  background: #fff;
+}
+.date-input:read-only {
+  background: #fff;
+}
+.cal-pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  margin-top: 4px;
+  width: 232px;
+  max-width: 84vw;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 32, 44, 0.16);
+  padding: 8px;
+}
+.date-field:last-child .cal-pop,
+#return-field .cal-pop {
+  left: auto;
+  right: 0;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.cal-title {
+  font-weight: 600;
+  font-size: 12px;
+}
+.cal-nav {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+.cal-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-dow {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.cal-day {
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: #f5f8ff;
+  font-size: 12px;
+}
+.cal-day:hover:not(.disabled) {
+  border-color: var(--accent);
+}
+.cal-day.disabled {
+  color: var(--disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+.cal-day.empty {
+  background: transparent;
+  cursor: default;
+}
+.cal-day.selected {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Airline picker */
+.airline-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.airline-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+button.secondary {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+button.secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+  margin-bottom: 6px;
+}
+
+button.primary {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.primary:disabled {
+  background: var(--disabled);
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.watches-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.watch-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.watch-body {
+  min-width: 0;
+  flex: 1;
+}
+.watch-route {
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+.watch-detail {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3538cd;
+  margin-top: 4px;
+}
+.badge.fired {
+  background: #ecfdf3;
+  color: var(--ok);
+}
+.watch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.mini-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.mini-btn.danger {
+  color: var(--danger);
+}
+.mini-btn.rearm {
+  color: var(--accent);
+}
+.muted {
+  color: var(--muted);
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 0;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: #3538cd;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+  text-decoration: underline;
+}
+#push-status {
+  font-size: 11px;
+}

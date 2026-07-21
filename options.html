@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight Price Watcher - Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="options-body">
+    <header class="app-header">
+      <h1>Flight Price Watcher - Settings</h1>
+    </header>
+
+    <main class="options-main">
+      <section class="card">
+        <h2 class="section-title">Phone push notifications (ntfy.sh)</h2>
+        <p class="muted intro">
+          Get fare alerts pushed to your phone via the free
+          <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app.
+          Install ntfy on your phone, subscribe to a topic name of your choosing,
+          then enter the same topic below. A topic is just a name (pick something
+          hard to guess - anyone who knows it can send to it).
+        </p>
+
+        <label class="field field-inline">
+          <span class="field-label">Enable phone push</span>
+          <input id="enabled" type="checkbox" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Server</span>
+          <input id="server" type="text" value="https://ntfy.sh" placeholder="https://ntfy.sh" />
+          <span class="hint">Leave as https://ntfy.sh unless you self-host.</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Topic</span>
+          <input id="topic" type="text" placeholder="e.g. my-flights-a8f3k2-alerts" />
+        </label>
+
+        <div class="btn-row">
+          <button id="save-btn" class="primary">Save</button>
+          <button id="test-btn" class="secondary" type="button">Send test push</button>
+        </div>
+        <div id="msg" class="msg" role="status"></div>
+
+        <ol class="steps">
+          <li>Install the <strong>ntfy</strong> app (iOS / Android) or open ntfy.sh in a browser.</li>
+          <li>Subscribe to your chosen topic name in the app.</li>
+          <li>Enable + save here, then hit <em>Send test push</em> to confirm.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="lib/storage.js"></script>
+    <script src="lib/push.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

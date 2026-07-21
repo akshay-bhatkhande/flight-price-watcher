@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight Price Watcher</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Flight Price Watcher</h1>
+    </header>
+
+    <main id="main">
+      <!-- Watch builder -->
+      <section id="builder" class="card">
+        <div class="row two">
+          <div class="field ac-field">
+            <span class="field-label">From</span>
+            <input
+              id="origin"
+              class="ac-input"
+              type="text"
+              placeholder="City or airport"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-autocomplete="list"
+            />
+            <ul id="origin-list" class="ac-list hidden" role="listbox"></ul>
+          </div>
+          <div class="field ac-field">
+            <span class="field-label">To</span>
+            <input
+              id="dest"
+              class="ac-input"
+              type="text"
+              placeholder="City or airport"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-autocomplete="list"
+            />
+            <ul id="dest-list" class="ac-list hidden" role="listbox"></ul>
+          </div>
+        </div>
+
+        <label class="field field-inline">
+          <span class="field-label">Trip type</span>
+          <select id="trip-type">
+            <option value="oneway">One-way</option>
+            <option value="roundtrip">Round-trip</option>
+          </select>
+        </label>
+
+        <div class="row two">
+          <div class="field date-field">
+            <span class="field-label">Departure date</span>
+            <input
+              id="depart-date"
+              class="date-input"
+              type="text"
+              readonly
+              placeholder="Select date"
+            />
+            <div id="depart-cal" class="cal-pop hidden"></div>
+          </div>
+          <div class="field date-field" id="return-field">
+            <span class="field-label">Return date</span>
+            <input
+              id="return-date"
+              class="date-input"
+              type="text"
+              readonly
+              placeholder="Select date"
+            />
+            <div id="return-cal" class="cal-pop hidden"></div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Date flexibility (+/- days)</span>
+          <input id="day-offset" type="number" min="0" max="10" step="1" value="0" />
+          <span class="hint">0 = exact date only. Round-trip keeps your trip length fixed.</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Airline</span>
+          <div class="airline-row">
+            <select id="airline" disabled>
+              <option value="">Any airline</option>
+            </select>
+            <button id="find-airlines" type="button" class="secondary" disabled>Find airlines</button>
+          </div>
+          <span id="airline-status" class="hint">Pick route &amp; dates, then find airlines that fly it.</span>
+        </div>
+
+        <div class="row two">
+          <label class="field">
+            <span class="field-label">Max stops</span>
+            <select id="max-stops">
+              <option value="0">Nonstop</option>
+              <option value="1">1 stop or fewer</option>
+              <option value="2">2 stops or fewer</option>
+              <option value="">Any</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Cabin</span>
+            <select id="cabin">
+              <option value="economy">Economy</option>
+              <option value="premium">Premium economy</option>
+              <option value="business">Business</option>
+              <option value="first">First</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row price-row">
+          <label class="field">
+            <span class="field-label">Notify at or below</span>
+            <input id="max-price" type="number" min="1" step="1" placeholder="250" />
+          </label>
+          <label class="field currency-field">
+            <span class="field-label">Currency</span>
+            <select id="currency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="CAD">CAD</option>
+              <option value="AUD">AUD</option>
+              <option value="INR">INR</option>
+              <option value="JPY">JPY</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="form-error" class="form-error"></div>
+
+        <button id="save-btn" class="primary" disabled>Save watch</button>
+      </section>
+
+      <!-- Saved watches -->
+      <section id="watches" class="card">
+        <h2 class="section-title">Saved watches</h2>
+        <ul id="watches-list" class="watches-list"></ul>
+        <p id="watches-empty" class="muted">No watches yet.</p>
+      </section>
+
+      <footer class="app-footer">
+        <span id="push-status" class="muted"></span>
+        <button id="open-options" type="button" class="link-btn">Configure phone push</button>
+      </footer>
+    </main>
+
+    <script src="data/airports.js"></script>
+    <script src="lib/dates.js"></script>
+    <script src="lib/flights.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
